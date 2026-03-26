@@ -1,0 +1,82 @@
+{
+  "London": {
+    "location": {
+      "name": "London",
+      "country": "United Kingdom",
+      "tz_id": "Europe/London",
+      "localtime": "2026-03-25 12:34"
+    },
+    "current": {
+      "temp_c": 9.2,
+      "feelslike_c": 5.8,
+      "wind_kph": 27.0,
+      "humidity": 46,
+      "cloud": 75,
+      "is_day": 1,
+      "condition": {
+        "text": "Moderate rain",
+        "code": 1189
+      }
+    }
+  },
+  "Berlin": {
+    "location": {
+      "name": "Berlin",
+      "country": "Germany",
+      "tz_id": "Europe/Berlin",
+      "localtime": "2026-03-25 13:39"
+    },
+    "current": {
+      "temp_c": 13.2,
+      "feelslike_c": 10.7,
+      "wind_kph": 30.6,
+      "humidity": 58,
+      "cloud": 25,
+      "is_day": 1,
+      "condition": {
+        "text": "Patchy light drizzle",
+        "code": 1150
+      }
+    }
+  },
+  "Tokyo": {
+    "location": {
+      "name": "Tokyo",
+      "country": "Japan",
+      "tz_id": "Asia/Tokyo",
+      "localtime": "2026-03-25 21:40"
+    },
+    "current": {
+      "temp_c": 12.3,
+      "feelslike_c": 10.4,
+      "wind_kph": 19.1,
+      "humidity": 94,
+      "cloud": 75,
+      "is_day": 0,
+      "condition": {
+        "text": "Light rain",
+        "code": 1183
+      }
+    }
+  },
+  "Sydney": {
+    "location": {
+      "name": "Sydney",
+      "country": "Australia",
+      "tz_id": "Australia/Sydney",
+      "localtime": "2026-03-25 23:43"
+    },
+    "current": {
+      "temp_c": 23.0,
+      "feelslike_c": 25.0,
+      "wind_kph": 8.6,
+      "humidity": 69,
+      "cloud": 0,
+      "is_day": 0,
+      "condition": {
+        "text": "Partly Cloudy",
+        "code": 1003
+      }
+    }
+  }
+}

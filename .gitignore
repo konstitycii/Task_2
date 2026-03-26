@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# VS Code
+.vscode/
+
+# Cursor
+.cursor/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Java
+*.class
+hs_err_pid*
+replay_pid*
+
+# Logs
+*.log
+
+# Local environment
+.env
+.env.*

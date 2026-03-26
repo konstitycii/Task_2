@@ -1,0 +1,82 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.2'
+}
+
+group = 'qa.weather'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    cucumberVersion = '7.18.1'
+    junitSuiteVersion = '1.10.2'
+    junitJupiterVersion = '5.10.2'
+    wiremockVersion = '2.35.2'
+    retrofitVersion = '2.11.0'
+    okhttpVersion = '4.12.0'
+    retrofitJacksonVersion = '2.11.0'
+    jacksonVersion = '2.17.2'
+    allureVersion = '2.29.0'
+    slf4jVersion = '2.0.13'
+}
+
+// Eclipse иногда подмешивает старые/другие версии JUnit-библиотек в classpath.
+// Чтобы исключить NoClassDefFoundError из-за несовместимых версий,
+// принудительно выравниваем junit-jupiter-* и junit-platform-*.
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.junit.jupiter') {
+            details.useVersion junitJupiterVersion
+        }
+        if (details.requested.group == 'org.junit.platform') {
+            details.useVersion junitSuiteVersion
+        }
+    }
+}
+
+dependencies {
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+    testImplementation "org.junit.platform:junit-platform-suite:${junitSuiteVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitJupiterVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-engine:${junitJupiterVersion}"
+
+    testImplementation "com.github.tomakehurst:wiremock-jre8:${wiremockVersion}"
+    testImplementation "com.squareup.retrofit2:retrofit:${retrofitVersion}"
+    testImplementation "com.squareup.retrofit2:converter-jackson:${retrofitJacksonVersion}"
+    testImplementation "com.squareup.okhttp3:okhttp:${okhttpVersion}"
+    testImplementation "io.qameta.allure:allure-cucumber7-jvm:${allureVersion}"
+    testImplementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    testImplementation "org.slf4j:slf4j-simple:${slf4jVersion}"
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'allure.results.directory', file("$buildDir/allure-results")
+    testLogging {
+        events 'passed', 'skipped', 'failed', 'standardOut', 'standardError'
+        exceptionFormat 'full'
+        showStandardStreams = true
+    }
+    finalizedBy 'allureReport'
+}
+
+tasks.named('allureReport') {
+    dependsOn 'cleanAllureReport'
+}
+
+allure {
+    version = allureVersion
+}

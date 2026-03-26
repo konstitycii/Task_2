@@ -1,3 +1,58 @@
+# Тесты Weather API на WireMock
+
+BDD API-тесты на `Java + Gradle` для проверки метода текущей погоды `WeatherAPI`, полностью эмулированного через `WireMock`.
+
+## Что реализовано
+
+- Позитивный сценарий для 4 городов: `London`, `Berlin`, `Tokyo`, `Sydney`
+- Негативный сценарий для 4 ошибок `WeatherAPI`:
+- `1002` API key not provided
+- `1003` Parameter `q` is missing
+- `2006` API key is invalid
+- `2008` API key has been disabled
+- Проверка ответов по ожидаемым тестовым данным из `src/test/resources/expected`
+- Логирование результатов сравнения по каждому полю
+- Генерация отчета `Allure`
+- Все тесты выполняются только через локальный `WireMock`, без обращения к реальному `weatherapi.com`
+
+## Стек
+
+- Java 17
+- Gradle
+- Cucumber JVM
+- Retrofit
+- WireMock
+- Allure
+
+## Структура проекта
+
+- `src/test/resources/features/weather-api.feature` - BDD-сценарии
+- `src/test/java/qa/weather/steps/WeatherApiSteps.java` - шаги Cucumber
+- `src/test/java/qa/weather/api/WeatherGatewayApi.java` - Retrofit API-интерфейс
+- `src/test/java/qa/weather/service/WeatherGatewayClient.java` - клиент для отправки запросов
+- `src/test/java/qa/weather/support/WeatherApiStubServer.java` - конфигурация заглушек WireMock
+- `src/test/resources/wiremock/responses/current` - JSON-ответы для позитивных сценариев
+- `src/test/resources/wiremock/responses/errors` - JSON-ответы для негативных сценариев
+- `src/test/resources/expected/current-weather.json` - ожидаемые значения для позитивных проверок
+- `src/test/resources/expected/errors.json` - ожидаемые значения для негативных проверок
+
+## Запуск
+
+```powershell
+.\gradlew.bat test
+```
+
+Для полного прогона с пересборкой:
+
+```powershell
+.\gradlew.bat clean test
+```
+
+## Отчет Allure
+
+После выполнения тестов отчет формируется по пути:
+
+`build/reports/allure-report/allureReport/index.html`
 # QA_2
 
 
