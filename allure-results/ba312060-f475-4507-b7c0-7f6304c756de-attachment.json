@@ -1,0 +1,51 @@
+{
+  "location" : {
+    "name" : "Berlin",
+    "region" : "Berlin",
+    "country" : "Germany",
+    "lat" : 52.5167,
+    "lon" : 13.4,
+    "tz_id" : "Europe/Berlin",
+    "localtime_epoch" : 1774442380,
+    "localtime" : "2026-03-25 13:39"
+  },
+  "current" : {
+    "last_updated_epoch" : 1774441800,
+    "last_updated" : "2026-03-25 13:30",
+    "temp_c" : 13.2,
+    "temp_f" : 55.8,
+    "is_day" : 1,
+    "condition" : {
+      "text" : "Patchy light drizzle",
+      "icon" : "//cdn.weatherapi.com/weather/64x64/day/263.png",
+      "code" : 1150
+    },
+    "wind_mph" : 19.0,
+    "wind_kph" : 30.6,
+    "wind_degree" : 248,
+    "wind_dir" : "WSW",
+    "pressure_mb" : 995.0,
+    "pressure_in" : 29.38,
+    "precip_mm" : 0.19,
+    "precip_in" : 0.01,
+    "humidity" : 58,
+    "cloud" : 25,
+    "feelslike_c" : 10.7,
+    "feelslike_f" : 51.3,
+    "windchill_c" : 8.4,
+    "windchill_f" : 47.2,
+    "heatindex_c" : 11.5,
+    "heatindex_f" : 52.6,
+    "dewpoint_c" : 1.9,
+    "dewpoint_f" : 35.4,
+    "vis_km" : 10.0,
+    "vis_miles" : 6.0,
+    "uv" : 1.9,
+    "gust_mph" : 21.9,
+    "gust_kph" : 35.2,
+    "short_rad" : 224.04,
+    "diff_rad" : 76.02,
+    "dni" : 233.46,
+    "gti" : 17.07
+  }
+}

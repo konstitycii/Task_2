@@ -10,8 +10,6 @@ out/
 # VS Code
 .vscode/
 
-# Cursor
-.cursor/
 
 # OS files
 .DS_Store

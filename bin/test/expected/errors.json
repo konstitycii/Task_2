@@ -1,0 +1,47 @@
+{
+  "missing-api-key": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": 1002,
+        "message": "API key not provided."
+      }
+    }
+  },
+  "missing-query": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": 1003,
+        "message": "Parameter q is missing."
+      }
+    }
+  },
+  "invalid-api-key": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": 2006,
+        "message": "API key is invalid."
+      }
+    }
+  },
+  "disabled-api-key": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": 2008,
+        "message": "API key has been disabled."
+      }
+    }
+  },
+  "invalid-url": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": 1005,
+        "message": "API request url is invalid"
+      }
+    }
+  }
+}

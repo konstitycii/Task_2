@@ -1,0 +1,5 @@
+case	path	key	q
+missing-api-key	/v1/current.json		London
+missing-query	/v1/current.json	valid-weather-key	
+invalid-api-key	/v1/current.json	invalid-weather-key	London
+disabled-api-key	/v1/current.json	disabled-weather-key	London

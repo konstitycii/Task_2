@@ -1,0 +1,51 @@
+{
+  "location" : {
+    "name" : "London",
+    "region" : "City of London, Greater London",
+    "country" : "United Kingdom",
+    "lat" : 51.5171,
+    "lon" : -0.1062,
+    "tz_id" : "Europe/London",
+    "localtime_epoch" : 1774442040,
+    "localtime" : "2026-03-25 12:34"
+  },
+  "current" : {
+    "last_updated_epoch" : 1774441800,
+    "last_updated" : "2026-03-25 12:30",
+    "temp_c" : 9.2,
+    "temp_f" : 48.6,
+    "is_day" : 1,
+    "condition" : {
+      "text" : "Moderate rain",
+      "icon" : "//cdn.weatherapi.com/weather/64x64/day/302.png",
+      "code" : 1189
+    },
+    "wind_mph" : 16.8,
+    "wind_kph" : 27.0,
+    "wind_degree" : 303,
+    "wind_dir" : "NW",
+    "pressure_mb" : 1010.0,
+    "pressure_in" : 29.83,
+    "precip_mm" : 0.06,
+    "precip_in" : 0.0,
+    "humidity" : 46,
+    "cloud" : 75,
+    "feelslike_c" : 5.8,
+    "feelslike_f" : 42.3,
+    "windchill_c" : 3.8,
+    "windchill_f" : 38.8,
+    "heatindex_c" : 7.7,
+    "heatindex_f" : 45.8,
+    "dewpoint_c" : -2.2,
+    "dewpoint_f" : 28.1,
+    "vis_km" : 10.0,
+    "vis_miles" : 6.0,
+    "uv" : 1.8,
+    "gust_mph" : 19.3,
+    "gust_kph" : 31.1,
+    "short_rad" : 174.36,
+    "diff_rad" : 90.38,
+    "dni" : 129.6,
+    "gti" : 54.94
+  }
+}
