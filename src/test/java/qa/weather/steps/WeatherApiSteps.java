@@ -17,6 +17,8 @@ import qa.weather.support.ResourceReader;
 import qa.weather.support.WeatherApiStubServer;
 import retrofit2.Response;
 
+import static qa.weather.support.WeatherApiStubServer.VALID_API_KEY;
+
 public class WeatherApiSteps {
 
     private final WeatherGatewayClient weatherGatewayClient =
@@ -74,79 +76,60 @@ public class WeatherApiSteps {
         );
     }
 
-    @When("я отправляю запросы, которые должны вернуть ошибки")
-    public void iRequestErrorCases(DataTable dataTable) {
-        List<Map<String, String>> rows = dataTable.asMaps();
-
-        for (Map<String, String> row : rows) {
-            String caseName = row.get("case");
-            String path = row.get("path");
-            Map<String, String> queryParams = new LinkedHashMap<>();
-            String key = valueOrEmpty(row, "key");
-            String query = valueOrEmpty(row, "q");
-
-            if (!key.isBlank()) {
-                queryParams.put("key", key);
-            }
-            if (!query.isBlank()) {
-                queryParams.put("q", query);
-            }
-
-            Response<JsonNode> response = requestErrorResponse(path, queryParams);
-            JsonNode responseBody = response.isSuccessful() ? response.body() : weatherGatewayClient.getErrorBody(response);
-            errorBodies.put(caseName, responseBody);
-            errorStatusCodes.put(caseName, response.code());
-            Allure.addAttachment(
-                    "Ответ для сценария " + caseName,
-                    "application/json",
-                    responseBody == null ? "" : responseBody.toPrettyString(),
-                    ".json"
-            );
-        }
+    @When("я отправляю запрос без API-ключа")
+    public void iRequestWithoutApiKey() {
+        saveErrorCase("missing-api-key", weatherGatewayClient.getCurrentWeatherResponse(null, "London"));
     }
 
-    @Then("полученные ошибки должны совпадать с ожидаемыми")
-    public void theErrorResponsesShouldMatchExpectedData() {
+    @When("я отправляю запрос без параметра q")
+    public void iRequestWithoutQueryParam() {
+        saveErrorCase("missing-query", weatherGatewayClient.getCurrentWeatherResponse(VALID_API_KEY, null));
+    }
+
+    @When("я отправляю запрос с невалидным API-ключом")
+    public void iRequestWithInvalidApiKey() {
+        saveErrorCase("invalid-api-key", weatherGatewayClient.getCurrentWeatherResponse("invalid-weather-key", "London"));
+    }
+
+    @When("я отправляю запрос на невалидный URL")
+    public void iRequestInvalidUrl() {
+        Map<String, String> queryParams = new LinkedHashMap<>();
+        queryParams.put("key", VALID_API_KEY);
+        queryParams.put("q", "London");
+        saveErrorCase("invalid-url", weatherGatewayClient.getByPath("/v1/invalid.json", queryParams));
+    }
+
+    @Then("ошибка {string} должна совпадать с ожидаемыми данными")
+    public void theErrorResponseShouldMatchExpectedData(String caseName) {
         JsonNode expectedDataset = ResourceReader.readJson("expected/errors.json");
-        StringBuilder failureMessage = new StringBuilder();
+        JsonNode expected = expectedDataset.get(caseName);
+        JsonNode actual = errorBodies.get(caseName);
+        List<String> differences = JsonComparator.compare(expected.get("body"), actual);
 
-        for (Map.Entry<String, JsonNode> entry : errorBodies.entrySet()) {
-            String caseName = entry.getKey();
-            JsonNode expected = expectedDataset.get(caseName);
-            JsonNode actual = entry.getValue();
-            List<String> differences = JsonComparator.compare(expected.get("body"), actual);
-
-            if (!Objects.equals(errorStatusCodes.get(caseName), expected.get("status").asInt())) {
-                differences.add(
-                        "MISMATCH $.status | expected=" + expected.get("status").asInt()
-                                + " | actual=" + errorStatusCodes.get(caseName)
-                );
-            }
-
-            JsonComparator.logComparison("Сравнение ошибки для сценария " + caseName, differences);
-
-            if (!differences.isEmpty()) {
-                failureMessage.append(caseName)
-                        .append(System.lineSeparator())
-                        .append(String.join(System.lineSeparator(), differences))
-                        .append(System.lineSeparator());
-            }
+        if (!Objects.equals(errorStatusCodes.get(caseName), expected.get("status").asInt())) {
+            differences.add(
+                    "MISMATCH $.status | expected=" + expected.get("status").asInt()
+                            + " | actual=" + errorStatusCodes.get(caseName)
+            );
         }
 
+        JsonComparator.logComparison("Сравнение ошибки для сценария " + caseName, differences);
         Assertions.assertTrue(
-                failureMessage.length() == 0,
-                "Обнаружены расхождения в ответах с ошибками:\n" + failureMessage
+                differences.isEmpty(),
+                "Обнаружены расхождения в ответе ошибки для сценария " + caseName + ":\n"
+                        + String.join(System.lineSeparator(), differences)
         );
     }
 
-    private String valueOrEmpty(Map<String, String> row, String key) {
-        return Objects.toString(row.get(key), "");
-    }
-
-    private Response<JsonNode> requestErrorResponse(String path, Map<String, String> queryParams) {
-        if ("/v1/current.json".equals(path)) {
-            return weatherGatewayClient.getCurrentWeatherResponse(queryParams.get("key"), queryParams.get("q"));
-        }
-        return weatherGatewayClient.getByPath(path, queryParams);
+    private void saveErrorCase(String caseName, Response<JsonNode> response) {
+        JsonNode responseBody = response.isSuccessful() ? response.body() : weatherGatewayClient.getErrorBody(response);
+        errorBodies.put(caseName, responseBody);
+        errorStatusCodes.put(caseName, response.code());
+        Allure.addAttachment(
+                "Ответ для сценария " + caseName,
+                "application/json",
+                responseBody == null ? "" : responseBody.toPrettyString(),
+                ".json"
+        );
     }
 }
